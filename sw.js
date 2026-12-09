@@ -8,7 +8,7 @@
    ========================================================= */
 
 // Bump this whenever a shell file changes so old caches get replaced.
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const SHELL_CACHE = `gleam-color-shell-${CACHE_VERSION}`;
 const FONT_CACHE = 'gleam-color-fonts-v1';
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

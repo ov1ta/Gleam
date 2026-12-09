@@ -7,7 +7,7 @@
 <meta name="description" content="Upload an image and Gleam Color analyzes it locally in your browser to recommend colors that work with it. No servers, no AI APIs, nothing leaves your device." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Work+Sans:wght@300;400;500;600;700&family=Inter:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css" />
 
 <!-- PWA: manifest, icons, theme -->
@@ -29,9 +29,13 @@
   <div class="topbar__inner">
     <div class="brand">
       <span class="brand__mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" width="26" height="26">
+        <svg class="brand__svg brand__svg--mobile" viewBox="0 0 32 32" width="26" height="26">
           <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.4"/>
           <circle cx="16" cy="16" r="3.4" fill="currentColor"/>
+        </svg>
+        <svg class="brand__svg brand__svg--desktop" viewBox="0 0 40 40" width="40" height="40">
+          <circle cx="20" cy="20" r="19.5" fill="#F0EDE3" stroke="currentColor" stroke-width="1"/>
+          <circle cx="20" cy="20" r="6.667" fill="currentColor"/>
         </svg>
       </span>
       <span class="brand__name">Gleam<em>Color</em></span>
@@ -53,7 +57,7 @@
     <div class="hero__intro">
       <p class="eyebrow">No. 01, sample a color</p>
       <h1 class="hero__title">Find colors that<br/>work with your image.</h1>
-      <p class="hero__sub">Drop in a photo and Gleam Color reads its palette, then hands you background, text, and accent colors chosen to work alongside it, with plain-language reasoning for each pick.</p>
+      <p class="hero__sub">Drop in a photo and Gleam Color reads its palette, <br class="desk-br">then hands you background, text, and accent colors <br class="desk-br">chosen to work alongside it, with plain-language <br class="desk-br">reasoning for each pick.</p>
     </div>
 
     <div class="uploader" id="uploader">
@@ -83,11 +87,12 @@
       <!-- start from a typed color instead of an image -->
       <div class="color-entry" id="colorEntry">
         <form class="color-entry__form" id="colorForm" novalidate>
-          <label class="color-entry__label" for="colorInput">Or start from a color</label>
+          <label class="color-entry__label" for="colorInput"><span class="lbl-mobile">Or start from a color</span><span class="lbl-desktop">Already have a color in mind?</span></label>
+          <p class="color-entry__sub" id="colorSub">Type it in and it will suggest a palette around it.</p>
           <div class="color-entry__row">
             <div class="color-entry__field">
               <span class="color-entry__chip" id="colorChip" aria-hidden="true"></span>
-              <input id="colorInput" type="text" list="colorNames" placeholder="#6B7950 or sage green" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="colorHint" />
+              <input id="colorInput" type="text" list="colorNames" placeholder="#6B7950 or sage green" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="colorSub colorHint" />
               <button class="color-entry__clear" id="colorClear" type="button" aria-label="Clear the color" hidden>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
               </button>
@@ -101,9 +106,16 @@
 
         <!-- color suggestions: three colors that go together -->
         <div class="suggest" id="suggest">
-          <div class="suggest__bar">
-            <button class="btn btn--secondary" id="suggestBtn" type="button">Suggest colors</button>
-            <button class="btn btn--ghost btn--sm" id="suggestClear" type="button" hidden>Clear</button>
+          <div class="suggest__intro">
+            <h2 class="suggest__title">Not sure where to start?</h2>
+            <p class="suggest__text">Get three colors that go<br />well together,chosen with color theory.</p>
+          </div>
+          <div class="suggest__action">
+            <span class="suggest__deck" aria-hidden="true"><span class="mini mini--g"></span><span class="mini mini--r"></span><span class="mini mini--b"></span></span>
+            <div class="suggest__bar">
+              <button class="btn btn--secondary" id="suggestBtn" type="button">Suggest colors</button>
+              <button class="btn btn--ghost btn--sm" id="suggestClear" type="button" hidden>Clear</button>
+            </div>
           </div>
           <div class="suggest__result" id="suggestResult" aria-live="polite" hidden>
             <p class="suggest__scheme" id="suggestScheme"></p>
@@ -206,7 +218,7 @@
 </main>
 
 <footer class="footer">
-  <p>Gleam Color analyzes images locally using your browser's Canvas API. Your image is never uploaded, stored, or sent anywhere.</p>
+  <p>Gleam Color analyzes images locally using your browser's Canvas API. <br class="desk-br">Your image is never uploaded, stored, or sent anywhere.</p>
 </footer>
 
 <!-- toast for copy confirmations -->
