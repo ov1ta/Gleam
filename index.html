@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Gleam Color: find colors that work with your image</title>
 <meta name="description" content="Upload an image and Gleam Color analyzes it locally in your browser to recommend colors that work with it. No servers, no AI APIs, nothing leaves your device." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Work+Sans:wght@300;400;500;600;700&family=Inter:wght@500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css" />
+<link rel="preload" href="fonts/work-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6" />
 
 <!-- PWA: manifest, icons, theme -->
 <link rel="manifest" href="manifest.json" />
@@ -224,7 +223,7 @@
 <!-- toast for copy confirmations -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="colors.js"></script>
-<script src="script.js"></script>
+<script src="colors.js?v=6"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
