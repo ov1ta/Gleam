@@ -7,7 +7,7 @@
   src:url(fonts/fraunces-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face{ font-family:'Fraunces'; font-style:italic; font-weight:400 700; font-display:swap;
   src:url(fonts/fraunces-italic.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face{ font-family:'Work Sans'; font-style:normal; font-weight:100 900; font-display:swap;
+@font-face{ font-family:'Work Sans'; font-style:normal; font-weight:300 700; font-display:swap;
   src:url(fonts/work-sans.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face{ font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap;
   src:url(fonts/inter-500.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
@@ -588,8 +588,8 @@ main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding
 
 /* =========================================================
    DESKTOP REDESIGN (Figma "Desktop" frame, 1440 x 900)
-   Everything below applies only at 901px and wider, so the
-   mobile / tablet layout above is untouched.
+   Everything below applies at 721px and wider (laptops, desktop
+   windows, scaled Windows screens). Phones keep the layout above.
    ========================================================= */
 
 /* elements that only exist in the desktop design: hidden below 901px */
@@ -600,7 +600,7 @@ main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding
 .brand__svg--desktop,
 .desk-br{ display: none; }
 
-@media (min-width: 901px){
+@media (min-width: 721px){
 
   /* ---- design tokens from Figma ---- */
   :root{
@@ -837,4 +837,18 @@ main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding
     max-width: none; font-family: 'Inter', var(--f-body); font-weight: 500;
     font-size: 11px; line-height: 13px; color: rgba(0,0,0,0.35);
   }
+}
+
+
+/* ---- 721px to 1099px: same design, one column (windows too narrow for two columns) ---- */
+@media (min-width: 721px) and (max-width: 1099px){
+  .hero{ grid-template-columns: minmax(0, 1fr); max-width: 760px; padding-right: 0; }
+  .hero .eyebrow, .hero__title{ grid-column: 1; }
+  .uploader__dropzone, .uploader__preview{ grid-column: 1; grid-row: 3; }
+  .color-entry{ grid-column: 1; grid-row: 4; margin-top: 23px; }
+  .hero__sub{ grid-column: 1; grid-row: 5; margin-top: 28px; }
+  .status-line{ grid-row: 6; }
+  .error-line{ grid-row: 7; }
+  .hero__title{ white-space: normal; }
+  .brand__note{ white-space: normal; text-align: right; max-width: 230px; line-height: 17px; font-size: 14px; }
 }

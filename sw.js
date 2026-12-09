@@ -8,7 +8,7 @@
    ========================================================= */
 
 // Bump this whenever a shell file changes so old caches get replaced.
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v8';
 const SHELL_CACHE = `gleam-color-shell-${CACHE_VERSION}`;
 
 // If the network has not answered after this long and we already have a
@@ -16,22 +16,14 @@ const SHELL_CACHE = `gleam-color-shell-${CACHE_VERSION}`;
 const NETWORK_TIMEOUT_MS = 3500;
 
 // Without these the app can't run, so install fails if any is missing.
-const CORE = ['./', './index.html', './style.css?v=6', './script.js?v=6', './manifest.json'];
-// Nice to have. A missing file must never stop the app from installing.
-const OPTIONAL = [
-  './colors.js?v=6',
-  './fonts/fraunces-normal.woff2', './fonts/fraunces-italic.woff2', './fonts/work-sans.woff2',
-  './fonts/inter-500.woff2', './fonts/plex-mono-400.woff2', './fonts/plex-mono-500.woff2',
-  './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-192.png', './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/favicon-16.png',
-];
+const CORE = ['./', './index.html', './style.css?v=8', './script.js?v=8', './colors.js?v=8', './manifest.json'];
+// Fonts and icons are NOT downloaded up front: they are saved the first time the page asks for them
+// (see networkFirst below), so the first visit stays fast.
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
       await cache.addAll(CORE);
-      await Promise.allSettled(OPTIONAL.map((url) => cache.add(url)));
     }).then(() => self.skipWaiting())
   );
 });
