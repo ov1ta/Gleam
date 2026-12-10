@@ -1,21 +1,3 @@
-/* ---------------------------------------------------------
-   FONTS: hosted with the app (no Google Fonts request), so the
-   page never waits on another website to start painting.
-   font-display: swap shows text immediately in a fallback font.
---------------------------------------------------------- */
-@font-face{ font-family:'Fraunces'; font-style:normal; font-weight:400 700; font-display:swap;
-  src:url(fonts/fraunces-normal.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face{ font-family:'Fraunces'; font-style:italic; font-weight:400 700; font-display:swap;
-  src:url(fonts/fraunces-italic.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face{ font-family:'Work Sans'; font-style:normal; font-weight:300 700; font-display:swap;
-  src:url(fonts/work-sans.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face{ font-family:'Inter'; font-style:normal; font-weight:500; font-display:swap;
-  src:url(fonts/inter-500.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face{ font-family:'IBM Plex Mono'; font-style:normal; font-weight:400; font-display:swap;
-  src:url(fonts/plex-mono-400.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face{ font-family:'IBM Plex Mono'; font-style:normal; font-weight:500; font-display:swap;
-  src:url(fonts/plex-mono-500.woff2) format('woff2'); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-
 /* =========================================================
    GLEAM COLOR: swatch-book / colorist's notebook aesthetic
    ========================================================= */
@@ -118,6 +100,7 @@ h1,h2,h3{ font-family: var(--f-display); font-weight: 500; margin: 0; }
   border: 1px solid var(--line-strong); border-radius: 20px; color: var(--ink-soft);
 }
 .btn.install-btn:hover{ border-color: var(--plum); color: var(--plum); }
+.btn.install-btn--footer{ display: none; }
 
 /* ---------------------------------------------------------
    SHARED
@@ -315,6 +298,21 @@ main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding
 
 .meta-actions{ display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .workspace.is-busy{ opacity: 0.55; pointer-events: none; transition: opacity .15s ease; }
+
+
+/* ---------------------------------------------------------
+   HERO SIDE: typed color + suggestions (base = stacked, small screens)
+--------------------------------------------------------- */
+.desk-br{ display: none; }
+.color-entry__title{ display: block; margin: 0 0 4px; font-family: var(--f-display); font-weight: 600; font-size: 17px; color: var(--ink); }
+.color-entry__lead{ margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); }
+.color-entry__caret{ display: none; }
+.suggest__title{ margin: 0 0 4px; font-family: var(--f-display); font-weight: 600; font-size: 17px; color: var(--ink); }
+.suggest__lead{ margin: 0; font-size: 14px; color: var(--ink-soft); }
+.suggest__action{ display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.suggest__fan{ display: none; }
+.suggest__head{ display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.suggest__head .suggest__scheme{ margin: 0; }
 
 /* ---------------------------------------------------------
    EMPTY STATE SAMPLE
@@ -587,268 +585,122 @@ main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding
 
 
 /* =========================================================
-   DESKTOP REDESIGN (Figma "Desktop" frame, 1440 x 900)
-   Everything below applies at 721px and wider (laptops, desktop
-   windows, scaled Windows screens). Phones keep the layout above.
+   DESKTOP DESIGN (1200px and up)
+   Values below come straight from the Figma "Desktop" frame (1440 x 900):
+   #F0EDE3 background, #004887 brand blue, Fraunces SemiBold with SOFT 0 and WONK 1,
+   Work Sans Light to Bold, Inter for the footer, cards with a 1px border at
+   24% black and an 18px radius.
    ========================================================= */
-
-/* elements that only exist in the desktop design: hidden below 901px */
-.lbl-desktop,
-.color-entry__sub,
-.suggest__intro,
-.suggest__deck,
-.brand__svg--desktop,
-.desk-br{ display: none; }
-
-@media (min-width: 721px){
-
-  /* ---- design tokens from Figma ---- */
-  :root{
-    --paper:        #F0EDE3;
-    --paper-deep:   #E6E1D2;
-    --card:         #FFFFFF;
-    --ink:          #000000;
-    --ink-soft:     rgba(0,0,0,0.6);
-    --ink-faint:    rgba(0,0,0,0.35);
-    --line:         rgba(0,0,0,0.2);
-    --line-strong:  rgba(0,0,0,0.24);
-    --plum:         #004887;   /* brand blue */
-    --plum-bright:  #175488;
-    --plum-wash:    #E6EDF4;
-  }
-
-  .desk-br{ display: revert; }
-  .lbl-mobile{ display: none; }
-  .lbl-desktop{ display: inline; }
-  .brand__svg--mobile{ display: none; }
-  .brand__svg--desktop{ display: block; }
+@media (min-width: 1200px){
+  :root{ --paper: #F0EDE3; --plum: #004887; --plum-bright: #175488; --plum-wash: #E6EEF5; }
+  body{ min-height: 100vh; display: flex; flex-direction: column; background: #F0EDE3; }
   .grain{ display: none; }
+  .empty-sample{ display: none; } /* not part of the design */
 
-  /* every Fraunces heading uses SOFT 0 / WONK 1 like the design */
-  h1, h2, h3, .brand__name, .uploader__cta, .pantone__name, .swatch-card__name,
-  .best-pick__name, .rec-group__title, .rec-card__name, .base-info__name{
-    font-variation-settings: "SOFT" 0, "WONK" 1;
-  }
+  /* ----- header ----- */
+  .topbar{ border-bottom: 0.5px solid rgba(0,0,0,0.2); }
+  .topbar__inner{ max-width: 1236px; height: 70px; padding: 2px 28px 0; flex-wrap: nowrap; }
+  .brand{ gap: 11px; color: #004887; }
+  .brand__mark svg{ width: 40px; height: 40px; }
+  .brand__name{ font-size: 36px; font-weight: 600; letter-spacing: 0; line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .brand__name em{ font-weight: 600; color: #004887; }
+  .brand__note{ font-family: var(--f-body); font-weight: 300; font-size: 16px; letter-spacing: 0; text-transform: none; color: #000; margin-right: 4px; line-height: normal; }
+  .topbar__right{ gap: 18px; flex-wrap: nowrap; }
 
-  /* footer sticks to the bottom on tall screens */
-  body{ min-height: 100vh; display: flex; flex-direction: column; }
-  main{ flex: 1 0 auto; }
-
-  /* ---------- header ---------- */
-  /* total header height is pinned to 70px so the 0.5px line never shifts the page */
-  .topbar{ height: 70px; box-sizing: border-box; border-bottom: 0.5px solid rgba(0,0,0,0.2); }
-  .topbar__inner{
-    width: min(1180px, calc(100% - 56px)); max-width: none; margin: 0 auto;
-    padding: 0; height: 100%; flex-wrap: nowrap;
-  }
-  .brand{ gap: 11px; position: relative; top: 1.5px; }
-  .brand__name{
-    font-weight: 600; font-size: 36px; line-height: 44px; letter-spacing: 0; color: #000;
-  }
-  .brand__name em{ font-weight: 600; color: var(--plum); }
-  .brand__note{
-    font-family: var(--f-body); font-weight: 300; font-size: 16px; line-height: 19px;
-    letter-spacing: 0; text-transform: none; color: #000;
-    position: relative; top: 3px; margin-right: 4px; white-space: nowrap;
-  }
-  .btn.install-btn{ order: -1; font-size: 14px; }
-
-  /* ---------- page container ---------- */
-  main{ width: min(1180px, calc(100% - 56px)); max-width: none; margin: 0 auto; padding: 0; }
-
-  /* ---------- hero grid ---------- */
+  /* ----- page grid: 524px card, 97px gap, 545px cards ----- */
+  main{ max-width: 1236px; width: 100%; flex: 1 0 auto; }
   .hero{
-    display: grid; grid-template-columns: minmax(0, 524fr) minmax(0, 545fr);
-    column-gap: clamp(32px, 6.74vw, 97px); row-gap: 0;
-    align-items: start;
-    padding: 89px 14px 88px 0;
+    display: grid; width: calc(100% - 14px); padding: 88px 0 0; align-items: start; row-gap: 0;
+    grid-template-columns: minmax(0, 524fr) minmax(0, 545fr);
+    column-gap: clamp(24px, 8.3%, 97px);
+    grid-template-rows: auto auto 303px auto; /* the upload card is always 303px tall */
+    grid-template-areas: "eyebrow eyebrow" "title title" "upload side" "desc side";
   }
   .hero__intro, .uploader{ display: contents; }
+  .status-line, .error-line{ grid-column: 1 / -1; }
 
-  .hero .eyebrow{
-    grid-column: 1 / -1; grid-row: 1; margin: 0 0 19px 7px;
-    font-family: var(--f-body); font-weight: 500; font-size: 18px; line-height: 21px;
-    letter-spacing: 0; text-transform: none; color: #175488; white-space: nowrap;
-  }
-  .hero__title{
-    grid-column: 1 / -1; grid-row: 2; margin: 0 0 34px 1px;
-    font-weight: 600; font-size: 45px; line-height: 55px; letter-spacing: 0; color: #000;
-    white-space: nowrap;
-  }
-  .hero__sub{
-    grid-column: 1; grid-row: 4; margin: 36px 0 0 0; max-width: none;
-    font-weight: 500; font-size: 19px; line-height: 22px; color: rgba(0,0,0,0.44);
-  }
-  .status-line{ grid-row: 5; }
-  .error-line{ grid-row: 6; }
+  .eyebrow{ grid-area: eyebrow; margin: 0; font-family: var(--f-body); font-weight: 500; font-size: 18px; letter-spacing: 0; text-transform: none; line-height: normal; color: #175488; }
+  .hero__title{ grid-area: title; margin: 19px 0 32px; font-size: 45px; font-weight: 600; letter-spacing: 0; line-height: 56px; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .hero__sub{ grid-area: desc; margin: 36px 0 0; max-width: none; font-family: var(--f-body); font-weight: 500; font-size: 19px; line-height: normal; color: rgba(0,0,0,0.44); }
+  .desk-br{ display: inline; }
 
-  /* ---------- left card: drop zone ---------- */
-  .uploader__dropzone,
-  .uploader__preview{ grid-column: 1; grid-row: 3; }
-
+  /* ----- upload card ----- */
   .uploader__dropzone{
+    grid-area: upload; box-sizing: border-box; height: 303px; padding: 31px 0 0;
     display: flex; flex-direction: column; align-items: center;
-    height: 303px; padding: 29.9px 0 0;
     background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: 18px;
   }
-  .uploader__dropzone:hover,
-  .uploader__dropzone:focus-visible,
-  .uploader__dropzone.is-dragover{ border-color: var(--plum); background: var(--plum-wash); }
-
-  .uploader__deck{
-    display: block; position: relative; left: -4.9px;
-    width: 161.6px; height: 84.2px; margin: 0 0 8.9px; flex: none;
-  }
-  .uploader__deck .chip{
-    position: absolute; width: 48px; height: 69px; border-radius: 8px;
-    box-shadow: none; border: 0; margin: 0;
-  }
-  .uploader__deck .chip--a{ left: 10.71px;  top: 6.285px; background: #FF383C; transform: rotate(-20.86deg); z-index: 1; }
-  .uploader__deck .chip--b{ left: 57.71px;  top: 2.1px;   background: #0088FF; transform: none;              z-index: 2; }
-  .uploader__deck .chip--c{ left: 100.71px; top: 8.099px; background: #34C759; transform: rotate(26.64deg);  z-index: 0; }
-
-  .uploader__cta{
-    position: relative; left: -8.5px; margin: 0;
-    font-weight: 600; font-size: 21px; line-height: 26px; color: #000;
-  }
-  .uploader__or{
-    position: relative; left: -4.5px; margin: 4px 0 0;
-    font-weight: 500; font-size: 16px; line-height: 19px; color: rgba(0,0,0,0.35);
-  }
-  .uploader__formats{
-    margin: 18px 0 0; font-family: var(--f-body); font-weight: 500;
-    font-size: 16px; line-height: 19px; color: rgba(0,0,0,0.35);
-  }
-
-  /* primary buttons: Browse a file / Get Palette / Suggest Colors */
-  #browseBtn,
-  .color-entry__row .btn,
-  .suggest__bar #suggestBtn{
-    display: flex; align-items: center; justify-content: center;
-    background: var(--plum); border: 0; color: #fff;
-    font-family: var(--f-body); font-weight: 700; font-size: 19px; line-height: 22px;
-    padding-top: 0; padding-bottom: 0;
-  }
-  #browseBtn:hover,
-  .color-entry__row .btn:hover,
-  .suggest__bar #suggestBtn:hover{ background: var(--plum-bright); color: #fff; }
-  .color-entry__row .btn,
-  .suggest__bar #suggestBtn{ text-transform: capitalize; }
-
-  #browseBtn{
-    width: 198px; height: 54px; margin: 18px 0 0; border-radius: 14px;
-    padding-left: 35px; padding-right: 40px;
-  }
-
-  /* image-loaded preview keeps working, just in the new card style */
+  .uploader__dropzone:hover, .uploader__dropzone:focus-visible{ background: #fff; border-color: #004887; }
+  .uploader__dropzone.is-dragover{ background: var(--plum-wash); border-color: #004887; }
+  .uploader__deck{ position: relative; width: 0; height: 84px; margin: 0; left: -4px; flex-shrink: 0; display: block; }
+  .chip{ position: absolute; width: 48px; height: 69px; margin: 0; border: none; border-radius: 8px; box-shadow: none; }
+  .chip--a{ background: #FF383C; left: -71px; top: 6.2px; transform: rotate(-20.86deg); }
+  .chip--b{ background: #0088FF; left: -24px; top: 2px; transform: none; z-index: 1; }
+  .chip--c{ background: #34C759; left: 19px; top: 8px; transform: rotate(26.64deg); }
+  .uploader__cta{ margin: 9px 0 0; font-weight: 600; font-size: 21px; line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .uploader__or{ margin: 4px 0 0; font: 500 16px/normal var(--f-body); color: rgba(0,0,0,0.35); }
+  #browseBtn{ margin-top: 18px; width: 198px; height: 54px; padding: 0; border: none; border-radius: 14px; background: #004887; color: #fff; font: 700 19px/normal var(--f-body); }
+  #browseBtn:hover{ background: #175488; }
+  .uploader__formats{ margin: 18px 0 0; font: 500 16px/normal var(--f-body); letter-spacing: 0; color: rgba(0,0,0,0.35); }
   .uploader__preview{
+    grid-area: upload; box-sizing: border-box; height: 303px; padding: 14px; display: flex; flex-direction: column;
     background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: 18px; box-shadow: none;
   }
+  .uploader__preview img{ flex: 1 1 auto; min-height: 0; max-height: none; width: 100%; object-fit: cover; border-radius: 10px; }
 
-  /* ---------- right column ---------- */
-  .color-entry{
-    grid-column: 2; grid-row: 3; margin: 0;
-    display: flex; flex-direction: column; gap: 23px;
-  }
-
-  /* card 1: "Already have a color in mind?" */
-  .color-entry__form{
-    min-height: 140px; padding: 18px 22px 7px 28px;
+  /* ----- right-hand cards ----- */
+  .hero__side{ grid-area: side; display: flex; flex-direction: column; gap: 23px; }
+  .color-entry, .suggest{
+    box-sizing: border-box; min-height: 140px; margin: 0;
     background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: 18px;
   }
-  .color-entry__label{
-    margin: 0 0 4px 3px;
-    font-family: var(--f-display); font-weight: 600; font-size: 15px; line-height: 18px;
-    letter-spacing: 0; text-transform: none; color: #000;
-    font-variation-settings: "SOFT" 0, "WONK" 1;
-  }
-  .color-entry__sub{
-    display: block; margin: 0 0 9px 3px;
-    font-weight: 500; font-size: 15px; line-height: 18px; color: rgba(0,0,0,0.8);
-  }
-  .color-entry__row{ align-items: flex-start; gap: 10px; }
+
+  /* card one: a color you already have */
+  .color-entry{ padding: 18px 22px 0 28px; }
+  .color-entry__title{ margin: 0 0 0 4px; font-weight: 600; font-size: 15px; line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .color-entry__lead{ margin: 4px 0 0 3px; font: 500 15px/normal var(--f-body); color: rgba(0,0,0,0.8); }
+  .color-entry__row{ display: flex; align-items: flex-start; gap: 10px; margin-top: 9px; }
   .color-entry__field{
-    height: 41px; position: relative;
-    background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: 15px;
-    padding-left: 9px; gap: 11px;
+    position: relative; flex: 1 1 auto; min-width: 0; height: 41px; box-sizing: border-box; align-items: center;
+    gap: 0; padding-left: 9px; background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: 15px;
   }
-  .color-entry__field:focus-within{ border-color: var(--plum); box-shadow: 0 0 0 3px var(--plum-wash); }
-  .color-entry__chip{
-    width: 35px; height: 28px; border-radius: 4px;
-    background: #34C759; border: 0.7px solid rgba(0,0,0,0.3);
-  }
+  .color-entry__field:focus-within{ border-color: #004887; box-shadow: 0 0 0 3px var(--plum-wash); }
+  .color-entry__chip{ width: 35px; height: 28px; border: 0.7px solid rgba(0,0,0,0.3); border-radius: 4px; background: #34C759; }
   .color-entry__chip.has-color{ border: 0.7px solid rgba(0,0,0,0.3); }
-  .color-entry__field input{
-    height: 100%; padding: 0;
-    font-family: var(--f-body); font-weight: 400; font-size: 18px; line-height: 21px; color: #000;
-  }
+  .color-entry__field input{ height: 100%; padding: 0 32px 0 11px; font: 400 18px/normal var(--f-body); color: #000; }
+  .color-entry__field input:not(:placeholder-shown){ padding-right: 66px; } /* room for the clear button once there is text */
   .color-entry__field input::placeholder{ color: rgba(0,0,0,0.35); opacity: 1; }
-  /* the drop-down arrow from the design; the native datalist arrow stays clickable but invisible */
-  .color-entry__field::after{
-    content: ''; position: absolute; right: 11px; top: 13.75px;
-    width: 13.86px; height: 11.25px; background: #000; pointer-events: none;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-  }
-  .color-entry__field input::-webkit-calendar-picker-indicator{
-    opacity: 0; cursor: pointer; width: 28px; margin: 0; padding: 0;
-  }
-  .color-entry__clear{ margin-right: 26px; }
-  .color-entry__row .btn{
-    position: relative; top: -2px;
-    width: 172px; height: 41px; flex: none; border-radius: 13px; padding-left: 0; padding-right: 0;
-  }
-  .color-entry__hint{
-    margin: 5px 0 0 3px;
-    font-family: var(--f-body); font-weight: 400; font-size: 15px; line-height: 18px;
-    color: rgba(0,0,0,0.35);
-  }
+  /* the native list arrow stays as the (invisible) click target, our triangle is drawn on top */
+  .color-entry__field input::-webkit-calendar-picker-indicator{ opacity: 0; position: absolute; top: 0; right: 0; width: 46px; height: 100%; cursor: pointer; }
+  .color-entry__caret{ display: block; position: absolute; top: 10px; right: 9px; color: #000; pointer-events: none; }
+  .color-entry__clear{ position: absolute; top: 50%; right: 32px; margin: -15px 0 0; }
+  .btn--action{ box-sizing: border-box; min-width: 172px; height: 41px; padding: 0 16px; border: none; border-radius: 13px; background: #004887; color: #fff; font: 700 19px/normal var(--f-body); white-space: nowrap; }
+  .btn--action:hover{ background: #175488; }
+  .color-entry__row .btn--action{ margin-top: -2px; }
+  .color-entry__hint{ margin: 5px 0 0 3px; font: 400 15px/normal var(--f-body); color: rgba(0,0,0,0.35); }
+  .color-entry__error{ margin: 8px 0 12px 3px; }
 
-  /* card 2: "Not sure where to start?" */
-  .suggest{
-    margin: 0; min-height: 140px; padding: 21px 22px 30px 32px;
-    display: grid; grid-template-columns: 1fr auto; column-gap: 16px; align-items: start;
-    background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: 18px;
-  }
-  .suggest__intro{ display: block; }
-  .suggest__title{
-    margin: 0; font-weight: 600; font-size: 20px; line-height: 25px; color: #000;
-  }
-  .suggest__text{
-    margin: 10px 0 0 2px;
-    font-weight: 500; font-size: 15px; line-height: 18px; color: rgba(0,0,0,0.8);
-  }
-  .suggest__action{ display: flex; flex-direction: column; align-items: center; min-width: 172px; }
-  .suggest__deck{ display: block; position: relative; width: 61.04px; height: 33.2px; margin-bottom: 12.8px; }
-  .suggest__deck .mini{ position: absolute; border-radius: 3.5px; }
-  .suggest__deck .mini--g{ left: 38.053px; top: 2.993px; width: 18.25px;  height: 27.212px; background: #34C759; transform: rotate(28.07deg) skewX(2.81deg); }
-  .suggest__deck .mini--r{ left: 3.946px;  top: 3.009px; width: 18.164px; height: 27.331px; background: #FF383C; transform: rotate(-22.05deg) skewX(-2.33deg); }
-  .suggest__deck .mini--b{ left: 22.04px;  top: 0.44px;  width: 18.016px; height: 27.533px; background: #0088FF; }
-  .suggest__bar{ flex-direction: column; justify-content: center; gap: 6px; }
-  /* 172px by default; grows for the longer "Suggest Another Set" label instead of wrapping */
-  .suggest__bar #suggestBtn{ min-width: 172px; height: 41px; border-radius: 13px; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
-  .suggest__result{ grid-column: 1 / -1; margin-top: 18px; }
+  /* card two: suggestions */
+  .suggest{ padding: 21px 22px 0 28px; }
+  .suggest__top{ display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .suggest__copy{ flex: 1 1 auto; min-width: 0; }
+  .suggest__title{ margin: 0 0 0 4px; font-weight: 600; font-size: 20px; line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .suggest__lead{ margin: 10px 0 0 6px; font: 500 15px/normal var(--f-body); color: rgba(0,0,0,0.8); }
+  .suggest__action{ flex-direction: column; align-items: center; flex-shrink: 0; gap: 13px; margin-top: 0; }
+  .suggest__fan{ display: block; position: relative; width: 61px; height: 33.2px; }
+  .suggest__fan i{ position: absolute; display: block; border-radius: 3.5px; }
+  .suggest__fan i:nth-child(1){ background: #FF383C; left: 3.95px; top: 3.01px; width: 18.16px; height: 27.33px; transform: rotate(-22.05deg) skewX(-2.33deg); }
+  .suggest__fan i:nth-child(2){ background: #0088FF; left: 22.04px; top: 0.44px; width: 18.02px; height: 27.53px; z-index: 1; }
+  .suggest__fan i:nth-child(3){ background: #34C759; left: 38.05px; top: 2.99px; width: 18.25px; height: 27.21px; transform: rotate(28.07deg) skewX(2.81deg); }
+  .suggest__result{ margin: 14px -22px 0 -28px; padding: 16px 22px 20px 28px; border-top: 1px solid rgba(0,0,0,0.12); }
+  .suggest__scheme{ font-family: var(--f-body); font-size: 14px; }
+  .pantone{ border-radius: 14px; border-color: rgba(0,0,0,0.14); box-shadow: none; }
 
-  /* ---------- hide the old empty-state section (not in the design) ---------- */
-  .empty-sample{ display: none; }
-
-  /* ---------- footer ---------- */
-  .footer{ height: 42px; box-sizing: border-box; border-top: 0.5px solid rgba(0,0,0,0.2); padding: 2.5px 28px 0; }
-  .footer p{
-    max-width: none; font-family: 'Inter', var(--f-body); font-weight: 500;
-    font-size: 11px; line-height: 13px; color: rgba(0,0,0,0.35);
-  }
-}
-
-
-/* ---- 721px to 1099px: same design, one column (windows too narrow for two columns) ---- */
-@media (min-width: 721px) and (max-width: 1099px){
-  .hero{ grid-template-columns: minmax(0, 1fr); max-width: 760px; padding-right: 0; }
-  .hero .eyebrow, .hero__title{ grid-column: 1; }
-  .uploader__dropzone, .uploader__preview{ grid-column: 1; grid-row: 3; }
-  .color-entry{ grid-column: 1; grid-row: 4; margin-top: 23px; }
-  .hero__sub{ grid-column: 1; grid-row: 5; margin-top: 28px; }
-  .status-line{ grid-row: 6; }
-  .error-line{ grid-row: 7; }
-  .hero__title{ white-space: normal; }
-  .brand__note{ white-space: normal; text-align: right; max-width: 230px; line-height: 17px; font-size: 14px; }
+  /* ----- footer ----- */
+  .footer{ position: relative; padding: 3px 28px 10px; border-top: 0.5px solid rgba(0,0,0,0.2); }
+  /* the design's header has no Install button, so it sits at the end of the footer row instead */
+  .btn.install-btn--header{ display: none; }
+  .btn.install-btn--footer{ display: inline-flex; position: absolute; top: 7px; right: max(28px, calc((100% - 1236px) / 2 + 28px)); font-size: 11.5px; padding: 4px 11px; }
+  .footer p{ max-width: none; font: 500 11px/normal 'Inter', var(--f-body); color: rgba(0,0,0,0.35); }
+  .footer p span{ display: block; }
 }
