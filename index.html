@@ -37,11 +37,11 @@
       <span class="brand__name">Gleam<em>Color</em></span>
     </div>
     <div class="topbar__right">
-      <p class="brand__note">Runs entirely in your browser · nothing is uploaded</p>
-      <button class="btn btn--ghost btn--sm install-btn install-btn--header" id="installBtn" type="button" hidden>
+      <p class="brand__note"><span>Runs entirely in your browser ·</span> <span>nothing is uploaded</span></p>
+      <button class="btn btn--ghost btn--sm install-btn install-btn--header" id="installBtn" type="button" aria-label="Install Gleam Color as an app" hidden>
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-        Install app
-      </button>
+      <span class="install-btn__label">Install app</span>
+    </button>
     </div>
   </div>
 </header>
@@ -222,10 +222,10 @@
 
 <footer class="footer">
   <p><span>Gleam Color analyzes images locally using your browser's Canvas API.</span> <span>Your image is never uploaded, stored, or sent anywhere.</span></p>
-  <button class="btn btn--ghost btn--sm install-btn install-btn--footer" id="installBtnFooter" type="button" hidden>
+  <button class="btn btn--ghost btn--sm install-btn install-btn--footer" id="installBtnFooter" type="button" aria-label="Install Gleam Color as an app" hidden>
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-    Install app
-  </button>
+      <span class="install-btn__label">Install app</span>
+    </button>
 </footer>
 
 <!-- toast for copy confirmations -->

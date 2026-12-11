@@ -43,7 +43,7 @@
     gradientCode: el('gradientCode'),
     toast: el('toast'),
     hero: el('hero'),
-    installBtn: el('installBtn'),
+    installBtns: [el('installBtn'), el('installBtnFooter')].filter(Boolean), // header (small screens) and footer (desktop)
     colorEntry: el('colorEntry'),
     colorForm: el('colorForm'),
     colorInput: el('colorInput'),
@@ -474,7 +474,7 @@ Pure Green 00FF00
     }
 
     // A name from the large suggestion library ("strawberry moon").
-    const fromLibrary = findInLibrary(key);
+    const fromLibrary = findInLibrary(NAME_ALIASES[text] || text);
     if (fromLibrary) return fromLibrary.rgb;
 
     // A longer word that starts a known name ("oliv" finds Olive).
@@ -1583,14 +1583,14 @@ Pure Green 00FF00
       </div>`).join('');
     dom.suggestResult.hidden = false;
     dom.suggestClear.hidden = false;
-    dom.suggestBtn.textContent = 'Suggest another set';
+    dom.suggestBtn.textContent = 'Suggest Again';
   }
 
   function clearSuggestion() {
     dom.suggestResult.hidden = true;
     dom.suggestTrio.innerHTML = '';
     dom.suggestClear.hidden = true;
-    dom.suggestBtn.textContent = 'Suggest colors';
+    dom.suggestBtn.textContent = 'Suggest Colors';
   }
 
   let currentImageUrl = null; // the image on the results screen
@@ -1840,7 +1840,7 @@ Pure Green 00FF00
   }
 
   function hideInstallButton() {
-    if (dom.installBtn) dom.installBtn.hidden = true;
+    dom.installBtns.forEach((b) => { b.hidden = true; });
   }
 
   // The button is visible from the start (unless the app is already installed
@@ -1848,8 +1848,8 @@ Pure Green 00FF00
   // prompt, and Chrome only offers it once per page load, so waiting for that
   // event meant the button often never appeared. Clicking it uses the native
   // prompt when there is one, and otherwise shows short, platform-specific steps.
-  if (dom.installBtn && !isRunningStandalone() && !safeStorageGet(INSTALLED_KEY)) {
-    dom.installBtn.hidden = false;
+  if (!isRunningStandalone() && !safeStorageGet(INSTALLED_KEY)) {
+    dom.installBtns.forEach((b) => { b.hidden = false; });
   }
 
   window.addEventListener('beforeinstallprompt', (e) => {
@@ -1875,8 +1875,8 @@ Pure Green 00FF00
     return 'Click the install icon at the right end of the address bar, or open the browser menu and choose Install Gleam Color.';
   }
 
-  if (dom.installBtn) {
-    dom.installBtn.addEventListener('click', async () => {
+  dom.installBtns.forEach((installBtn) => {
+    installBtn.addEventListener('click', async () => {
       if (!deferredInstallPrompt) {
         showToast(installHelpText(), 8000, true);
         return;
@@ -1889,7 +1889,7 @@ Pure Green 00FF00
         if (outcome === 'accepted') hideInstallButton();
       } catch (_) { /* ignore */ }
     });
-  }
+  });
 
   window.addEventListener('appinstalled', () => {
     safeStorageSet(INSTALLED_KEY, '1');

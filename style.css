@@ -4,7 +4,7 @@
 
 :root{
   /* ---- palette (fixed brand chrome, NOT the generated palette) ---- */
-  --paper:        #F1EEE4;
+  --paper:        #F0EDE3;
   --paper-deep:   #E8E2D2;
   --card:         #FBFAF5;
   --ink:          #201D18;
@@ -12,9 +12,9 @@
   --ink-faint:    #A9A08D;
   --line:         #D9D1BC;
   --line-strong:  #C7BC9F;
-  --plum:         #46243F;
-  --plum-bright:  #6C3A62;
-  --plum-wash:    #F0E6ED;
+  --plum:         #004887;
+  --plum-bright:  #175488;
+  --plum-wash:    #E6EEF5;
   --ok:           #3E6B4F;
 
   /* ---- type ---- */
@@ -556,33 +556,155 @@ main{ position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding
    RESPONSIVE
 --------------------------------------------------------- */
 @media (max-width: 900px){
-  .hero{ grid-template-columns: 1fr; gap: 32px; padding-top: 40px; }
   .workspace__grid{ grid-template-columns: 1fr; }
   .image-card img{ max-height: 320px; }
 }
 
 @media (max-width: 560px){
-  /* header: logo and Install on one row, the privacy note underneath */
-  .topbar__right{ display: contents; }
-  .brand{ order: 1; }
-  .btn.install-btn{ order: 2; margin-left: auto; }
-  .brand__note{ order: 3; flex-basis: 100%; }
-  main{ padding: 0 18px; }
-  .topbar__inner{ padding: 16px 18px; }
-  .hero__title{ font-size: 30px; }
-  .uploader__dropzone{ padding: 30px 18px; }
   .swatch-grid, .full-palette{ grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); }
   .rec-row{ grid-template-columns: 1fr; }
-  .color-entry__row{ flex-wrap: wrap; }
-  .suggest__trio{ grid-template-columns: 1fr; gap: 10px; }
-  .pantone{ flex-direction: row; }
-  .pantone__block{ width: 84px; height: auto; min-height: 72px; flex-shrink: 0; }
-  .pantone__label{ display: flex; flex-direction: column; justify-content: center; }
-  .color-entry__row .btn{ width: 100%; }
   .tabs{ gap: 0; }
   .tab{ margin-right: 14px; font-size: 13.5px; }
 }
 
+
+/* =========================================================
+   MOBILE DESIGN (under 1200px)
+   From the Figma "Mobile" frame (430 x 932). Everything matches that frame at
+   430px wide. On narrower phones the sizes shrink smoothly (--u is 1px at 430px and
+   scales down below that) while text stays above a readable minimum. On tablets the
+   430px column is centered.
+   ========================================================= */
+@media (max-width: 1199.98px){
+  :root{
+    --u: min(1px, calc(100vw / 430));
+    --fs10: clamp(9px, calc(var(--u) * 10), 10px);
+    --fs11: clamp(10px, calc(var(--u) * 11), 11px);
+    --fs12: clamp(10.5px, calc(var(--u) * 12), 12px);
+    --fs13: clamp(11.5px, calc(var(--u) * 13), 13px);
+    --fs16: clamp(14.5px, calc(var(--u) * 16), 16px);
+    --fs24: clamp(21px, calc(var(--u) * 24), 24px);
+  }
+  body{ min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #F0EDE3; }
+  .grain{ display: none; }
+  .empty-sample{ display: none; } /* not part of the design */
+  main{ max-width: 1236px; width: 100%; padding: 0; flex: 1 0 auto; }
+  .workspace{ padding: 20px 18px 80px; }
+
+  /* ----- header: ring + name on the left, note on the right (two lines) ----- */
+  .topbar{ border-bottom: 0.5px solid rgba(0,0,0,0.2); }
+  .topbar__inner{
+    box-sizing: border-box; max-width: 430px; height: calc(var(--u) * 56 - 0.5px);
+    padding: calc(var(--u) * 24) calc(var(--u) * 25) 0 calc(var(--u) * 47);
+    display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: nowrap; gap: 6px;
+  }
+  .brand{ order: 1; gap: calc(var(--u) * 6); color: #004887; }
+  .brand__mark svg{ width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+  .brand__name{ font-size: var(--fs16); font-weight: 600; line-height: normal; letter-spacing: 0; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .brand__name em{ font-weight: 600; color: #004887; }
+  .topbar__right{ display: contents; }
+  .brand__note{ order: 3; margin: 0; width: calc(var(--u) * 144); font: 300 var(--fs10)/normal var(--f-body); letter-spacing: 0; text-transform: none; color: #000; }
+  .brand__note span{ display: block; }
+  /* the design's header has no Install button, so it sits in the free space between logo and note */
+  .btn.install-btn--header{ order: 2; display: inline-flex; padding: 3px 8px; gap: 4px; font-size: var(--fs10); line-height: normal; }
+  .btn.install-btn--header svg{ width: 10px; height: 10px; }
+  .btn.install-btn--footer{ display: none; }
+  @media (max-width: 399.98px){ .install-btn__label{ display: none; } .btn.install-btn--header{ padding: 4px 6px; } }
+
+  /* ----- page ----- */
+  .hero{
+    display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0; align-items: start;
+    box-sizing: border-box; width: 100%; max-width: 430px; margin: 0 auto;
+    padding: calc(var(--u) * 49.5) calc(var(--u) * 39) 0 calc(var(--u) * 40);
+    grid-template-areas: "eyebrow" "title" "upload" "desc" "side";
+  }
+  .hero__intro, .uploader{ display: contents; }
+  .eyebrow{ grid-area: eyebrow; margin: 0; font: 500 var(--fs13)/normal var(--f-body); letter-spacing: 0; text-transform: none; color: #175488; }
+  .hero__title{ grid-area: title; max-width: none; margin: calc(var(--u) * 14) 0 calc(var(--u) * 21); font-size: var(--fs24); font-weight: 600; line-height: normal; letter-spacing: 0; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .hero__sub{ grid-area: desc; max-width: none; margin: calc(var(--u) * 14) 0 0; font: 500 var(--fs13)/normal var(--f-body); color: rgba(0,0,0,0.44); }
+  .desk-br{ display: none; }
+  @media (min-width: 389px){ .desk-br{ display: inline; } } /* the design's four deliberate lines, once there is room for them */
+
+  /* ----- upload card ----- */
+  .uploader__dropzone{
+    grid-area: upload; box-sizing: border-box; min-height: calc(var(--u) * 209); padding: calc(var(--u) * 30) 0 calc(var(--u) * 19);
+    display: flex; flex-direction: column; align-items: center;
+    background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: calc(var(--u) * 18);
+  }
+  .uploader__dropzone:hover, .uploader__dropzone:focus-visible{ background: #fff; border-color: #004887; }
+  .uploader__dropzone.is-dragover{ background: var(--plum-wash); border-color: #004887; }
+  .uploader__deck{ position: relative; display: block; flex-shrink: 0; width: calc(var(--u) * 61.04); height: calc(var(--u) * 33.2); margin: 0; left: calc(var(--u) * -1); }
+  .chip{ position: absolute; margin: 0; border: none; box-shadow: none; border-radius: calc(var(--u) * 3.5); }
+  .chip--a{ background: #FF383C; left: calc(var(--u) * 3.95); top: calc(var(--u) * 3.01); width: calc(var(--u) * 18.16); height: calc(var(--u) * 27.33); transform: rotate(-22.05deg) skewX(-2.33deg); }
+  .chip--b{ background: #0088FF; left: calc(var(--u) * 22.04); top: calc(var(--u) * 0.44); width: calc(var(--u) * 18.02); height: calc(var(--u) * 27.53); transform: none; z-index: 1; }
+  .chip--c{ background: #34C759; left: calc(var(--u) * 38.05); top: calc(var(--u) * 2.99); width: calc(var(--u) * 18.25); height: calc(var(--u) * 27.21); transform: rotate(28.07deg) skewX(2.81deg); }
+  .uploader__cta{ margin: calc(var(--u) * 9.8) 0 0; font-weight: 600; font-size: var(--fs13); line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .uploader__or{ margin: calc(var(--u) * 5) 0 0; font: 500 var(--fs12)/normal var(--f-body); color: rgba(0,0,0,0.35); }
+  #browseBtn{ margin-top: calc(var(--u) * 10); width: calc(var(--u) * 124); height: calc(var(--u) * 39); padding: 0; border: none; border-radius: calc(var(--u) * 12); background: #004887; color: #fff; font: 700 var(--fs13)/normal var(--f-body); }
+  #browseBtn:hover{ background: #175488; }
+  .uploader__formats{ margin: calc(var(--u) * 18) 0 0; font: 500 var(--fs11)/normal var(--f-body); letter-spacing: 0; color: rgba(0,0,0,0.35); }
+  .uploader__preview{
+    grid-area: upload; box-sizing: border-box; min-height: calc(var(--u) * 209); padding: 12px; display: flex; flex-direction: column;
+    background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: calc(var(--u) * 18); box-shadow: none;
+  }
+  .uploader__preview img{ flex: 1 1 auto; min-height: 0; max-height: 240px; width: 100%; object-fit: cover; border-radius: 10px; }
+
+  /* ----- the two cards ----- */
+  .hero__side{ grid-area: side; display: flex; flex-direction: column; gap: calc(var(--u) * 30); margin-top: calc(var(--u) * 46); padding-bottom: calc(var(--u) * 44); }
+  .color-entry, .suggest{
+    box-sizing: border-box; min-height: calc(var(--u) * 110); margin: 0;
+    background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: calc(var(--u) * 15);
+  }
+  .btn--action{ box-sizing: border-box; flex: 0 0 auto; width: calc(var(--u) * 107); height: calc(var(--u) * 32); padding: 0; border: none; border-radius: calc(var(--u) * 10); background: #004887; color: #fff; font: 700 var(--fs12)/normal var(--f-body); white-space: nowrap; }
+  .btn--action:hover{ background: #175488; }
+
+  /* card one: a color you already have */
+  .color-entry{ padding: calc(var(--u) * 14) calc(var(--u) * 9) 0 calc(var(--u) * 17); }
+  .color-entry__title{ display: block; margin: 0 0 0 calc(var(--u) * 3); font-weight: 600; font-size: var(--fs13); line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .color-entry__lead{ margin: calc(var(--u) * 4) 0 0; font: 500 var(--fs11)/normal var(--f-body); color: rgba(0,0,0,0.8); }
+  .color-entry__row{ display: flex; align-items: flex-start; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 7); }
+  .color-entry__field{
+    position: relative; flex: 1 1 auto; min-width: 0; height: calc(var(--u) * 32); box-sizing: border-box; align-items: center;
+    gap: 0; padding-left: calc(var(--u) * 5); background: #fff; border: 1px solid rgba(0,0,0,0.24); border-radius: calc(var(--u) * 11);
+  }
+  .color-entry__field:focus-within{ border-color: #004887; box-shadow: 0 0 0 3px var(--plum-wash); }
+  .color-entry__chip{ flex-shrink: 0; width: calc(var(--u) * 22); height: calc(var(--u) * 20); border: 0.7px solid rgba(0,0,0,0.3); border-radius: calc(var(--u) * 4); background: #34C759; }
+  .color-entry__chip.has-color{ border: 0.7px solid rgba(0,0,0,0.3); }
+  .color-entry__field input{ height: 100%; padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 9); font: 400 var(--fs13)/normal var(--f-body); color: #000; text-overflow: ellipsis; }
+  .color-entry__field input:not(:placeholder-shown){ padding-right: calc(var(--u) * 50); }
+  .color-entry__field input::placeholder{ color: rgba(0,0,0,0.35); opacity: 1; text-overflow: ellipsis; }
+  .color-entry__field input::-webkit-calendar-picker-indicator{ opacity: 0; position: absolute; top: 0; right: 0; width: calc(var(--u) * 30); height: 100%; cursor: pointer; }
+  .color-entry__caret{ display: block; position: absolute; top: calc(var(--u) * 8); right: calc(var(--u) * 9); width: calc(var(--u) * 12); height: calc(var(--u) * 11); color: #000; pointer-events: none; }
+  .color-entry__clear{ position: absolute; top: 50%; right: calc(var(--u) * 20); width: 26px; height: 26px; margin: -13px 0 0; }
+  .color-entry__hint{ margin: calc(var(--u) * 3) 0 0; font: 400 var(--fs11)/normal var(--f-body); color: rgba(0,0,0,0.35); }
+  .color-entry__error{ margin: 8px 0 10px; font-size: 12px; }
+
+  /* card two: suggestions */
+  .suggest{ padding: calc(var(--u) * 16) calc(var(--u) * 9) 0 calc(var(--u) * 17); }
+  .suggest__top{ display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+  .suggest__copy{ flex: 1 1 auto; min-width: 0; }
+  .suggest__title{ margin: 0 0 0 calc(var(--u) * 3); font-weight: 600; font-size: var(--fs13); line-height: normal; color: #000; font-variation-settings: "SOFT" 0, "WONK" 1; }
+  .suggest__lead{ margin: calc(var(--u) * 7) 0 0; font: 500 var(--fs11)/normal var(--f-body); letter-spacing: -0.09px; color: rgba(0,0,0,0.8); }
+  .suggest__action{ flex-direction: column; align-items: center; flex-shrink: 0; gap: calc(var(--u) * 15); margin-top: 0; }
+  .suggest__fan{ display: block; position: relative; left: calc(var(--u) * 1.5); width: calc(var(--u) * 50.13); height: calc(var(--u) * 26.21); }
+  .suggest__fan i{ position: absolute; display: block; border-radius: calc(var(--u) * 3.5); }
+  .suggest__fan i:nth-child(1){ background: #FF383C; left: calc(var(--u) * 3.28); top: calc(var(--u) * 2.32); width: calc(var(--u) * 14.84); height: calc(var(--u) * 21.68); transform: rotate(-21.28deg) skewX(-0.84deg); }
+  .suggest__fan i:nth-child(2){ background: #0088FF; left: calc(var(--u) * 18.1); top: calc(var(--u) * 0.34); width: calc(var(--u) * 14.79); height: calc(var(--u) * 21.74); z-index: 1; }
+  .suggest__fan i:nth-child(3){ background: #34C759; left: calc(var(--u) * 31.32); top: calc(var(--u) * 2.28); width: calc(var(--u) * 14.86); height: calc(var(--u) * 21.64); transform: rotate(27.15deg) skewX(1.01deg); }
+  .suggest__result{ margin: 12px calc(var(--u) * -9) 0 calc(var(--u) * -17); padding: 14px calc(var(--u) * 10) 16px calc(var(--u) * 18); border-top: 1px solid rgba(0,0,0,0.12); }
+  .suggest__scheme{ font-family: var(--f-body); font-size: 12.5px; }
+  .suggest__hint{ font-size: 10.5px; }
+  .suggest__trio{ grid-template-columns: 1fr; gap: 10px; }
+  .pantone{ flex-direction: row; border-radius: 12px; border-color: rgba(0,0,0,0.14); box-shadow: none; }
+  .pantone__block{ width: 84px; height: auto; min-height: 66px; flex-shrink: 0; }
+  .pantone__label{ display: flex; flex-direction: column; justify-content: center; }
+
+  /* ----- footer ----- */
+  .footer{ padding: calc(var(--u) * 5.5) 16px calc(var(--u) * 17); border-top: 0.5px solid rgba(0,0,0,0.2); text-align: center; }
+  .footer p{ max-width: 400px; margin: 0 auto; font: 500 var(--fs10)/normal 'Inter', var(--f-body); color: rgba(0,0,0,0.35); }
+  .footer p span{ display: block; }
+}
+@media (min-width: 900px) and (max-width: 1199.98px){ .workspace{ padding: 20px 28px 80px; } }
 
 /* =========================================================
    DESKTOP DESIGN (1200px and up)
