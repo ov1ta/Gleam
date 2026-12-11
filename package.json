@@ -1,0 +1,23 @@
+{
+  "name": "primary",
+  "version": "1.0.0",
+  "description": "[index.html](https://github.com/user-attachments/files/34155218/index.html) <img width=\"512\" height=\"512\" alt=\"icon-maskable-512\" src=\"https://github.com/user-attachments/assets/570fb566-3ae9-492d-a6aa-ab8b0c6e59dd\" /> <img width=\"192\" height=\"192\" alt=\"icon-maskable-192\" src=\"https://github.com/user-attachments/assets/5b7b4e0e-0661-4669-b996-eb2fbe8611c8\" /> <img width=\"512\" height=\"512\" alt=\"icon-512\" src=\"https://github.com/user-attachments/assets/2173b9d9-e223-42fc-bf69-0296f3749770\" /> <img width=\"192\" height=\"192\" alt=\"icon-192\" src=\"https://github.com/user-attachments/assets/f7c54b9b-5d59-4123-9a0f-2fe61377c090\" /> <img width=\"32\" height=\"32\" alt=\"favicon-32\" src=\"https://github.com/user-attachments/assets/79a7e348-64aa-4a63-931c-c0b20b3884ba\" /> <img width=\"16\" height=\"16\" alt=\"favicon-16\" src=\"https://github.com/user-attachments/assets/a85bf7a8-3b1b-4bb6-abb4-bbcb1a8401a7\" /> <img width=[script.js](https://github.com/user-attachments/files/34155227/script.js)\"180\" height=\"180\" alt=\"apple-touch-icon\" src=\"https://github.com/user-attachments/assets/ac68623f-a8aa-4739-be5c-be7184824d75\" /> [manifest.json](https://github.com/user-attachments/files/34155221/manifest.json)[manifest.json](https://github.com/user-attachments/files/34155224/manifest.json)[style.css](https://github.com/user-attachments/files/34155230/style.css)[sw.js](https://github.com/user-attachments/files/34155238/sw.js)/* =========================================================    GLEAM COLOR: service worker    Caches only the application shell (HTML/CSS/JS/manifest/icons)    so the app keeps working offline once it has been loaded or    installed. Uploaded images never pass through here: they're    read locally via URL.createObjectURL(), not fetched over the    network, so there is nothing of the user's to cache.    ========================================================= */",
+  "main": "colors.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ov1ta/Gleam.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ov1ta/Gleam/issues"
+  },
+  "homepage": "https://github.com/ov1ta/Gleam#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
