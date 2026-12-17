@@ -41,6 +41,7 @@
     gradientTypeToggle: el('gradientTypeToggle'),
     copyGradientBtn: el('copyGradientBtn'),
     gradientCode: el('gradientCode'),
+    gradientStops: el('gradientStops'),
     toast: el('toast'),
     hero: el('hero'),
     installBtns: [el('installBtn'), el('installBtnFooter')].filter(Boolean), // header (small screens) and footer (desktop)
@@ -1304,6 +1305,14 @@ Pure Green 00FF00
     return `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="1.5"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>`;
   }
 
+  // Text for each way of writing a color, ready to paste into a design tool or CSS.
+  const rgbText = (c) => `rgb(${round(c.r)}, ${round(c.g)}, ${round(c.b)})`;
+  const hslText = (c) => `hsl(${round(c.h)}, ${round(c.s)}%, ${round(c.l)}%)`;
+  // A line of text that copies itself when pressed.
+  function copyLine(label, value, copyValue) {
+    return `<button class="copy-line" data-copy="${esc(copyValue)}" aria-label="Copy ${esc(label)} ${esc(copyValue)}">${copyIcon()}<span>${label}</span></button>`;
+  }
+
   function renderColorsFound(colors) {
     dom.colorsFoundGrid.innerHTML = colors.map((c) => `
       <div class="swatch-card">
@@ -1313,7 +1322,10 @@ Pure Green 00FF00
         <div class="swatch-card__body">
           <div class="swatch-card__name">${c.name}</div>
           <button class="swatch-card__hex" data-copy="${c.hex}">${copyIcon()} ${c.hex}</button>
-          <div class="swatch-card__values">RGB ${round(c.r)}, ${round(c.g)}, ${round(c.b)}<br/>HSL ${round(c.h)}°, ${round(c.s)}%, ${round(c.l)}%</div>
+          <div class="swatch-card__values">
+            ${copyLine(`RGB ${round(c.r)}, ${round(c.g)}, ${round(c.b)}`, '', rgbText(c))}
+            ${copyLine(`HSL ${round(c.h)}°, ${round(c.s)}%, ${round(c.l)}%`, '', hslText(c))}
+          </div>
         </div>
       </div>`).join('');
   }
@@ -1322,9 +1334,9 @@ Pure Green 00FF00
     const items = [['Dominant', dominant], ['Secondary', secondary], ['Accent', accent]];
     dom.swatchTrio.innerHTML = items.map(([label, c]) => `
       <div class="swatch-trio__item">
-        <div class="swatch-trio__chip" style="background:${c.hex}"></div>
+        <button class="swatch-trio__chip" style="background:${c.hex}" data-copy="${c.hex}" aria-label="Copy ${label} color ${c.hex}"></button>
         <div class="swatch-trio__label">${label}</div>
-        <div class="swatch-trio__hex">${c.hex}</div>
+        <button class="swatch-trio__hex" data-copy="${c.hex}">${copyIcon()} ${c.hex}</button>
       </div>`).join('');
   }
 
@@ -1393,7 +1405,9 @@ Pure Green 00FF00
       const c = palette[key];
       return `
         <div class="palette-slot">
-          <div class="palette-slot__swatch" style="background:${c.hex}"></div>
+          <button class="palette-slot__swatch" style="background:${c.hex}" data-copy="${c.hex}" aria-label="Copy ${label} color ${c.hex}">
+            <span class="palette-slot__badge">${copyIcon()}</span>
+          </button>
           <div class="palette-slot__body">
             <div class="palette-slot__role">${label}</div>
             <button class="palette-slot__hex" data-copy="${c.hex}">${copyIcon()} ${c.hex}</button>
@@ -1420,6 +1434,10 @@ Pure Green 00FF00
     const css = gradientCss(state.gradientType, a, b);
     dom.gradientPreview.style.background = css;
     dom.gradientCode.textContent = `background: ${css};`;
+    dom.gradientStops.innerHTML = [['From', a], ['To', b]].map(([label, c]) => `
+      <button class="gradient-stop" data-copy="${c.hex}" aria-label="Copy ${label} color ${c.hex}">
+        <span class="gradient-stop__dot" style="background:${c.hex}"></span>${label} ${c.hex} ${copyIcon()}
+      </button>`).join('');
   }
 
   /* ---- empty-state sample fan (static demo, not derived from an image) ---- */
@@ -1502,7 +1520,10 @@ Pure Green 00FF00
     dom.baseInfo.innerHTML = `
       <div class="base-info__name">${c.name}</div>
       <button class="swatch-card__hex" data-copy="${c.hex}">${copyIcon()} ${c.hex}</button>
-      <div class="swatch-card__values">RGB ${round(c.r)}, ${round(c.g)}, ${round(c.b)}<br/>HSL ${round(c.h)}°, ${round(c.s)}%, ${round(c.l)}%</div>
+      <div class="swatch-card__values">
+        ${copyLine(`RGB ${round(c.r)}, ${round(c.g)}, ${round(c.b)}`, '', rgbText(c))}
+        ${copyLine(`HSL ${round(c.h)}°, ${round(c.s)}%, ${round(c.l)}%`, '', hslText(c))}
+      </div>
       <div class="scale" role="group" aria-label="Tints and shades of ${c.name}">
         ${steps.map((st, i) => `<button class="scale__chip${i === 4 ? ' is-base' : ''}" style="background:${st.hex}" data-copy="${st.hex}" title="${st.hex}" aria-label="Copy ${st.hex}"></button>`).join('')}
       </div>
@@ -1774,6 +1795,10 @@ Pure Green 00FF00
     renderGradient();
   });
 
+  dom.gradientCode.addEventListener('click', async () => {
+    const ok = await copyText(dom.gradientCode.textContent);
+    showToast(ok ? 'Copied!' : "Couldn't copy. Select and copy manually");
+  });
   dom.copyGradientBtn.addEventListener('click', async () => {
     const ok = await copyText(dom.gradientCode.textContent);
     showToast(ok ? 'Copied!' : "Couldn't copy. Select and copy manually");
@@ -1815,7 +1840,7 @@ Pure Green 00FF00
     const btn = e.target.closest('[data-copy]');
     if (!btn) return;
     const ok = await copyText(btn.dataset.copy);
-    showToast(ok ? 'Copied!' : "Couldn't copy. Select and copy manually");
+    showToast(ok ? (btn.dataset.copy.length <= 24 ? `Copied ${btn.dataset.copy}` : 'Copied!') : "Couldn't copy. Select and copy manually");
   });
 
   /* ============================================================
